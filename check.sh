@@ -114,3 +114,10 @@ if errors:
     raise SystemExit('\n'.join(errors))
 print(f'{len(documents)} pages: HTML structure, labels, links, anchors and asset versions passed')
 PY
+
+# Smoke tests for the DOM-free translation logic. Skipped when Node is absent.
+if command -v node >/dev/null 2>&1; then
+  node --test test/
+else
+  echo 'node not found; skipping test/ (node --test)'
+fi

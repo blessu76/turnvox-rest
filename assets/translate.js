@@ -1,4 +1,5 @@
 (() => {
+  const core = globalThis.turnvoxTranslate;
   const tool = document.querySelector('#translation');
   const statePicker = document.querySelector('#preview-state');
   const source = tool.querySelector('#source-language');
@@ -34,13 +35,12 @@
   }
 
   function restrictTarget() {
-    const koreanSource = source.value === 'ko';
+    const optionValues = Array.from(target.options, option => option.value);
+    const resolution = core.resolveTargets(source.value, target.value, optionValues);
     for (const option of target.options) {
-      option.disabled = koreanSource === (option.value === 'ko');
+      option.disabled = resolution.disabled[option.value];
     }
-    if (target.selectedOptions[0].disabled) {
-      target.value = koreanSource ? 'en' : 'ko';
-    }
+    target.value = resolution.target;
     input.lang = source.value;
   }
 
@@ -70,9 +70,9 @@
   target.addEventListener('change', onEdit);
   input.addEventListener('input', onEdit);
   tool.querySelector('#swap').addEventListener('click', () => {
-    const previousSource = source.value;
-    source.value = target.value;
-    target.value = previousSource;
+    const swapped = core.swapLanguages(source.value, target.value);
+    source.value = swapped.source;
+    target.value = swapped.target;
     restrictTarget();
     onEdit();
   });
@@ -89,5 +89,5 @@
   restrictTarget();
   const requested = new URLSearchParams(location.search).get('state');
   const supported = Array.from(statePicker.options, option => option.value);
-  showSample(supported.includes(requested) ? requested : 'empty');
+  showSample(core.selectState(requested, supported));
 })();
