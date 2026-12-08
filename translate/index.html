@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write in your language and take turns speaking. TurnVox translates text and conversations between Korean and four languages.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Text translation · TurnVox</title>
+  <link rel="alternate" hreflang="ko" href="../ko/translate/">
+  <link rel="stylesheet" href="../assets/turnvox.css?v=20261208.1">
+  <script defer src="../assets/translate.js?v=20261208.1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="wordmark" href="../" aria-label="TurnVox home"><span class="mark" aria-hidden="true"></span>TurnVox</a>
+      <nav aria-label="Main menu">
+        <a href="../translate/" aria-current="page">Text translation</a>
+        <a href="../#download">Get the app</a>
+        <a class="language-link" lang="ko" hreflang="ko" href="../ko/translate/">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell workspace">
+    <div class="workspace-heading">
+      <h1>Text translation</h1>
+      <div class="preview-control">
+        <label for="preview-state">Preview state</label>
+        <select id="preview-state"><option value="empty">Empty</option><option value="input">Text entered</option><option value="result">Result</option><option value="error">Error</option><option value="limit">Limit reached</option></select>
+      </div>
+    </div>
+    <form id="translation" class="tool" aria-label="Text translation" aria-describedby="preview-info">
+      <div class="language-bar">
+        <label for="source-language">From<select id="source-language"><option value="ko" selected>Korean</option><option value="en">English</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="de">German</option></select></label>
+        <button class="icon-button" id="swap" type="button" aria-label="Swap languages"><span aria-hidden="true">⇄</span></button>
+        <label for="target-language">To<select id="target-language"><option value="ko">Korean</option><option value="en" selected>English</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="de">German</option></select></label>
+      </div>
+      <p class="notice" id="notice" role="alert" data-error="Translation failed. Your text is still here. Try again." data-limit="Usage limit reached. Your text is still here. Try again later." data-demo="This preview translates the built-in example only." hidden></p>
+      <div class="editor">
+        <div class="pane">
+          <label for="source-text">Original text</label>
+          <textarea id="source-text" rows="4" placeholder="Type or paste text"></textarea>
+        </div>
+        <section class="pane" aria-labelledby="result-title">
+          <h2 id="result-title">Translation</h2>
+          <p class="result placeholder" id="result" data-empty="Your translation will appear here." role="status">Your translation will appear here.</p>
+          <div class="copy-row">
+            <button class="secondary" id="copy" type="button" hidden>Copy translation</button>
+            <span class="copy-feedback" id="copy-feedback" role="status" data-success="Copied" data-error="Could not copy. You can select the text and copy it."></span>
+          </div>
+        </section>
+      </div>
+      <div class="tool-footer">
+        <p class="helper" id="preview-info">Preview uses sample translations. Typed text stays in this page.</p>
+        <button class="button" id="submit" type="submit" data-translate="Translate" data-retry="Try again" disabled>Translate</button>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span class="studio">TurnVox · ipe Studio</span>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
