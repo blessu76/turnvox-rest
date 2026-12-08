@@ -27,7 +27,7 @@
       <h1>텍스트 번역</h1>
       <div class="preview-control">
         <label for="preview-state">시안 상태</label>
-        <select id="preview-state"><option value="empty">빈 상태</option><option value="input">입력 완료</option><option value="result">번역 결과</option><option value="error">번역 오류</option><option value="limit">한도 초과</option></select>
+        <select id="preview-state"><option value="empty">빈 상태</option><option value="input">입력 완료</option><option value="result">번역 결과</option><option value="error">번역 오류</option><option value="limit">일시 혼잡</option></select>
       </div>
     </div>
     <form id="translation" class="tool" aria-label="텍스트 번역" aria-describedby="preview-info">
@@ -52,7 +52,7 @@
         </section>
       </div>
       <div class="tool-footer">
-        <p class="helper" id="preview-info">기본 예문으로 번역을 볼 수 있어요. '시안 상태'에서 '입력 완료'를 선택해 주세요.</p>
+        <p class="helper" id="preview-info">기본 예문으로 번역을 볼 수 있어요. ‘시안 상태’를 ‘빈 상태’로 바꾼 뒤 ‘입력 완료’를 선택해 주세요.</p>
         <button class="button" id="submit" type="submit" data-translate="번역" data-retry="다시 시도" disabled>번역</button>
       </div>
     </form>
